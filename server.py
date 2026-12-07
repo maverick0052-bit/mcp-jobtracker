@@ -88,8 +88,9 @@ Name = Text(200, required=True)
 Contacts = Text(1000)
 NoteText = Text(4000, required=True)
 ShortNote = Text(1000)
-Link = Annotated[str, Field(max_length=500, pattern=r"^https?://\S+$")]
-ISODate = Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$"), AfterValidator(_iso_date)]
+# ASCII-only patterns: \S and \d would also match invisible format chars and non-ASCII digits.
+Link = Annotated[str, Field(max_length=500, pattern=r"^https?://[!-~]+$")]
+ISODate = Annotated[str, Field(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"), AfterValidator(_iso_date)]
 AppId = Annotated[int, Field(ge=1)]
 
 
