@@ -6,8 +6,9 @@ An MCP server that connects Claude to my job-application tracker. From a normal 
 
 Built with Python, the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) (`MCPServer`), SQLite and pydantic. 67 pytest tests.
 
-<!-- Demo: record with the script in SETUP.md and save as docs/demo.gif -->
-<!-- ![Demo](docs/demo.gif) -->
+![Demo: Claude Desktop reads the pipeline, adds an application, records an interview and lists follow-ups due](docs/demo.gif)
+
+*Claude Desktop with fictional demo data (1.5× speed).*
 
 ## How it works
 
