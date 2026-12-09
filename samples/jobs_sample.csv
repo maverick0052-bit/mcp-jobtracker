@@ -1,0 +1,8 @@
+company,role,link,status,applied_date,contacts,next_followup_date,notes
+Sample Company A,Example Role 1,https://example.com/jobs/1,applied,2026-11-20,Placeholder Contact,2026-12-10,Fake row for testing the importer
+Sample Company B,Example Role 2,,Interview,2026-11-25,,2026-12-12,Status in mixed case is accepted
+Sample Company C,Example Role 3,https://example.com/jobs/3,saved,,,,
+Sample Company D,Example Role 4,https://example.com/jobs/4,rejected,2026-10-01,,,
+Bad Row Date,Example Role 5,,applied,2026-02-30,,,Invalid date - should be skipped
+Bad Row Status,Example Role 6,,hired,,,,Unknown status - should be skipped
+,Example Role 7,,applied,,,,Missing company - should be skipped
