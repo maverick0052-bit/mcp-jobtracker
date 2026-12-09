@@ -354,3 +354,18 @@ def test_import_rejects_unknown_columns(tmp_path):
     with pytest.raises(SystemExit, match="Unknown columns"):
         asyncio.run(import_csv.import_csv(str(f)))
     assert rows("SELECT COUNT(*) FROM applications") == [(0,)]
+
+
+# ---------- JOBTRACKER_DB switch ----------
+
+@pytest.mark.parametrize("name", ["demo.db", "jobs.db", "my_demo-2.db"])
+def test_db_env_accepts_plain_names(monkeypatch, name):
+    monkeypatch.setenv("JOBTRACKER_DB", name)
+    assert server.db_path_from_env() == server.DATA_DIR / name
+
+
+@pytest.mark.parametrize("name", ["../jobs.db", r"..\x.db", "C:/temp/x.db", "/etc/x.db", "x.txt", "demo", ""])
+def test_db_env_rejects_paths(monkeypatch, name):
+    monkeypatch.setenv("JOBTRACKER_DB", name)
+    with pytest.raises(SystemExit):
+        server.db_path_from_env()

@@ -1,6 +1,8 @@
 """MCP server for a personal job-application tracker (SQLite)."""
 
 import json
+import os
+import re
 import secrets
 import sqlite3
 import time
@@ -16,7 +18,18 @@ from mcp.types import ToolAnnotations
 from pydantic import AfterValidator, Field
 
 # Resolved from this file, not cwd: Claude Desktop launches servers from an arbitrary cwd.
-DB_PATH = Path(__file__).resolve().parent / "data" / "jobs.db"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+def db_path_from_env() -> Path:
+    """JOBTRACKER_DB picks a file name inside data/ (e.g. demo.db). A bare name only, so it can't point elsewhere."""
+    name = os.environ.get("JOBTRACKER_DB", "jobs.db")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,50}\.db", name):
+        raise SystemExit(f"JOBTRACKER_DB must be a plain file name like demo.db, got {name!r}")
+    return DATA_DIR / name
+
+
+DB_PATH = db_path_from_env()
 
 # Asia/Kolkata is a fixed UTC+05:30 (no DST); avoids needing tzdata on Windows.
 IST = timezone(timedelta(hours=5, minutes=30))
