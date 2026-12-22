@@ -55,19 +55,19 @@ Statuses: saved, applied, screening, interview, offer, accepted, rejected, withd
 
 ## Setup
 
-Requires Python 3.11+ (built on 3.13), Windows paths shown.
+Requires Python 3.11+ (built on 3.13), Windows paths shown. Replace `C:/path/to` with the folder you cloned into.
 
 ```
-git clone <this repo> C:\atticus\mcp-jobtracker
-cd C:\atticus\mcp-jobtracker
+git clone https://github.com/maverick0052-bit/mcp-jobtracker.git
+cd mcp-jobtracker
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pytest -q
 ```
 
-**Claude Code** (project scope, already in `.mcp.json`):
+**Claude Code:**
 ```
-claude mcp add --scope project jobtracker -- C:/atticus/mcp-jobtracker/.venv/Scripts/python.exe C:/atticus/mcp-jobtracker/server.py
+claude mcp add jobtracker -- C:/path/to/mcp-jobtracker/.venv/Scripts/python.exe C:/path/to/mcp-jobtracker/server.py
 ```
 
 **Claude Desktop**: add this to `claude_desktop_config.json` (Settings → Developer → Edit Config), then fully quit and reopen:
@@ -75,8 +75,8 @@ claude mcp add --scope project jobtracker -- C:/atticus/mcp-jobtracker/.venv/Scr
 {
   "mcpServers": {
     "jobtracker": {
-      "command": "C:/atticus/mcp-jobtracker/.venv/Scripts/python.exe",
-      "args": ["C:/atticus/mcp-jobtracker/server.py"]
+      "command": "C:/path/to/mcp-jobtracker/.venv/Scripts/python.exe",
+      "args": ["C:/path/to/mcp-jobtracker/server.py"]
     }
   }
 }
@@ -87,7 +87,7 @@ claude mcp add --scope project jobtracker -- C:/atticus/mcp-jobtracker/.venv/Scr
 .venv\Scripts\python import_csv.py my_jobs.csv
 ```
 
-**Demo data**: `.venv\Scripts\python demo_seed.py` fills `data\demo.db` with fictional companies. Run with `JOBTRACKER_DB=demo.db` to use it. See SETUP.md for the demo script.
+**Demo data**: `.venv\Scripts\python demo_seed.py` fills `data\demo.db` with fictional companies. Run with `JOBTRACKER_DB=demo.db` to use it.
 
 ## Project layout
 

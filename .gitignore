@@ -3,3 +3,12 @@ data/*.db
 data/*.db-*
 __pycache__/
 .pytest_cache/
+.mcp.json
+.claude/
+
+# Local working notes
+CLAUDE.md
+HANDOFF.md
+MORNING.md
+DECISIONS.md
+SETUP.md
